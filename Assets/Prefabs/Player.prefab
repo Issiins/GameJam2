@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 92628221213055176}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.635, y: 1.66, z: 3.63}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -53,8 +53,8 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
-  m_Radius: 0.5
+  m_Height: 1.8
+  m_Radius: 0.45
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 2581661972240670038}
   - component: {fileID: 8403508113785252225}
   - component: {fileID: 2997268962667510005}
+  - component: {fileID: 7446147442269288652}
   m_Layer: 0
   m_Name: FirstPersonCamera
   m_TagString: Untagged
@@ -113,8 +114,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 807124299170250091}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.20642172, y: -0.21091485, z: 0.045618944, w: -0.954371}
-  m_LocalPosition: {x: -0.7288196, y: 1.0238727, z: -1.4911344}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -223,3 +224,17 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &7446147442269288652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807124299170250091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce2340f4f24d41959a6c8fd722e50d3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.LookAround
+  m_sensitivity: 0.5
+  m_verticalLimit: 90
