@@ -1,0 +1,35 @@
+﻿using System;
+using UnityEngine;
+
+namespace Paper
+{
+    public class ObjectInteraction : MonoBehaviour
+    {
+        Transform origin;
+        [SerializeField] float m_shootingDistance;
+        [SerializeField] LayerMask m_interactableLayerMask;
+        [SerializeField] InputController m_inputController;
+
+        private void Awake()
+        {
+            origin = transform.parent;
+        }
+
+        private void Update()
+        {
+            var hit = Physics.Raycast(origin.position, origin.forward, out RaycastHit hitInfo, m_shootingDistance,m_interactableLayerMask);
+            if(!hit) return;
+            if (!m_inputController.WasInteractPressed)
+            {
+                Debug.Log("Object got hit but not interacted");
+                return;
+            }
+            if (!hitInfo.collider.TryGetComponent(out IPickable pickable))
+            {
+                Debug.Log("Failed to get interface component");
+                return;
+            }
+            pickable.PickUp();
+        }
+    }
+}
