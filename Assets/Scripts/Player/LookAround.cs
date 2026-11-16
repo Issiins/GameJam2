@@ -27,14 +27,14 @@ namespace DefaultNamespace
             transform.localRotation = Quaternion.Euler(m_verticalRotation,0f, 0f); // Rotates camera via X axis
         }
         /// <summary>
-        /// Calculates rotation and checks the limits
+        /// Adds delta rotation to current rotation and checks the limits
         /// </summary>
         private void CalculateRotation()
         {
             var deltaRotation = m_input.LookDirection *  m_sensitivity;
             m_horizontalRotation += deltaRotation.x;
             m_verticalRotation -= deltaRotation.y;
-            m_verticalRotation = Mathf.Clamp(m_verticalRotation, -m_verticalLimit, m_verticalLimit);
+            m_verticalRotation = Mathf.Clamp(m_verticalRotation, min:-m_verticalLimit, max:m_verticalLimit);
         }
     }
 }

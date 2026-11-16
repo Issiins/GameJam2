@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace DefaultNamespace
 {
@@ -13,6 +14,7 @@ namespace DefaultNamespace
         private Vector3 m_velocity;
         [SerializeField] private float m_speed = 5f;
         [SerializeField] private float m_gravity = -9.81f;
+        [SerializeField] private float m_jumpVelocity = 6f;
         private void Awake()
         {
             m_input = GetComponent<InputController>();
@@ -25,6 +27,8 @@ namespace DefaultNamespace
             if (m_characterController.isGrounded && m_velocity.y < 0)
             {
                 m_velocity.y = -2f;
+                if (m_input.WasJumpPressed)
+                    Jump(m_jumpVelocity);
             }
             m_velocity.y += m_gravity * Time.deltaTime;
             // Horizontal motion 
@@ -36,5 +40,6 @@ namespace DefaultNamespace
             // Apply velocity to the controllable character
             m_characterController.Move(m_velocity*Time.deltaTime);
         }
+        private void Jump(float deltaVelocity) => m_velocity.y += deltaVelocity;
     }
 }
