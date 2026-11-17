@@ -7,9 +7,10 @@ namespace Paper
     public class UIStateMachine : StateMachine
     {
         [SerializeField] InputController m_input;
+        [SerializeField] GameObject m_craftUI;
         InGameState m_inGameState;
         CraftingState m_craftingState;
-        bool m_inMenu = false;
+        bool m_inMenu;
 
         private void Awake()
         {
@@ -19,7 +20,7 @@ namespace Paper
 
         private void InitStates()
         {
-            m_craftingState = new CraftingState(null, m_input);
+            m_craftingState = new CraftingState(m_craftUI, m_input);
             m_inGameState = new InGameState(m_input);
         }
         

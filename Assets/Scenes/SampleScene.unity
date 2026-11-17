@@ -936,6 +936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paper.UIStateMachine
   m_input: {fileID: 1723996383}
+  m_craftUI: {fileID: 1636483620}
 --- !u!1 &2137174345
 GameObject:
   m_ObjectHideFlags: 0
