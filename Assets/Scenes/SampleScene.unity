@@ -256,6 +256,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 866916}
   m_CullTransparentMesh: 1
+--- !u!114 &187930836 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2401025300235064978, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+  m_PrefabInstance: {fileID: 2867176393929136780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45f0f43c49ed407fbce5fb7b3c731878, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Paper.PaperCounter
 --- !u!1 &380797004
 GameObject:
   m_ObjectHideFlags: 0
@@ -936,7 +947,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paper.UIStateMachine
   m_input: {fileID: 1723996383}
-  m_craftUI: {fileID: 1636483620}
+  m_craftUI: {fileID: 544507226}
 --- !u!1 &2137174345
 GameObject:
   m_ObjectHideFlags: 0
@@ -1027,6 +1038,7 @@ GameObject:
   - component: {fileID: 2142344395}
   - component: {fileID: 2142344397}
   - component: {fileID: 2142344396}
+  - component: {fileID: 2142344398}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -1093,6 +1105,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &2142344398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142344394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5616174620d246eb80c391ee89e8e4fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.ContentFiller
+  m_panelTemplate: {fileID: 2684555162185060752, guid: 6ab18ca826efb744a9ee49b71b55c351, type: 3}
+  m_paperCounter: {fileID: 187930836}
 --- !u!1001 &2867176393929136780
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 8377821155204749114}
   - component: {fileID: 3425001998082335354}
   - component: {fileID: 5865004724071641385}
+  - component: {fileID: -7185236923659125088}
   m_Layer: 5
   m_Name: Folding Panel
   m_TagString: Untagged
@@ -199,6 +200,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-7185236923659125088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2684555162185060752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6639efd7dd254a6b9f3605696d706f38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.FoldingContent
+  m_foldingImage: {fileID: 0}
+  m_paperImage: {fileID: 0}
+  m_title: {fileID: 2186121873252324270}
+  m_price: {fileID: 930162116631285699}
+  m_paperCounter: {fileID: 0}
 --- !u!1 &3218279597263817990
 GameObject:
   m_ObjectHideFlags: 0
