@@ -281,6 +281,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1723996381 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 92628221213055176, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+  m_PrefabInstance: {fileID: 2867176393929136780}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1723996383 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 261336464970764407, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+  m_PrefabInstance: {fileID: 2867176393929136780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723996381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0149bbc4caa81574894554c717b353a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputController
+--- !u!114 &1723996386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723996381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b6531c4569348ce8aee2fc703660b0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Paper.UIStateMachine
+  m_input: {fileID: 1723996383}
 --- !u!1001 &2867176393929136780
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -336,7 +365,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 92628221213055176, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1723996386}
   m_SourcePrefab: {fileID: 100100000, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

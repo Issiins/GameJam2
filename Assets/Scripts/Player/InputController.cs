@@ -11,7 +11,13 @@ public class InputController : MonoBehaviour
         public const string Look = "Player/Look";
         public const string Jump = "Player/Jump";
         public const string Interact = "Player/Interact";
-        public const string Crafting = "Player/Crafting";
+        public const string Crafting = "UI/Crafting";
+    }
+
+    private static class InputMapNames
+    {
+        public const string Player = "Player";
+        public const string UI = "UI";
     }
     private InputAction m_moving;
     private InputAction m_look;
@@ -23,7 +29,7 @@ public class InputController : MonoBehaviour
     public Vector2 LookDirection => m_look.ReadValue<Vector2>();
     public bool WasJumpPressed => m_jump.WasPressedThisFrame();
     public bool WasInteractPressed => m_interact.WasPressedThisFrame();
-    public bool WasCraftingPressed => m_interact.WasPressedThisFrame();
+    public bool WasCraftingPressed => m_crafting.WasPressedThisFrame();
     
     private void Awake()
     {
@@ -34,12 +40,21 @@ public class InputController : MonoBehaviour
         m_crafting = InputSystem.actions.FindAction(ActionNames.Crafting);
     }
 
-    public void EnableInput()
+    public void EnablePlayerInput()
+    {
+        InputSystem.actions.FindActionMap(InputMapNames.Player).Enable();
+    }
+
+    public void DisablePlayerInput()
+    {
+        InputSystem.actions.FindActionMap(InputMapNames.Player).Disable();
+    }
+    public void EnableAllInputs()
     {
         InputSystem.actions.Enable();
     }
 
-    public void DisableInput()
+    public void DisableAllInputs()
     {
         InputSystem.actions.Disable();
     }

@@ -1,20 +1,27 @@
-﻿namespace Paper.States
+﻿using UnityEngine;
+namespace Paper.States
 {
     public class InGameState : IState
     {
+        private InputController m_input;
+        public InGameState(InputController input)
+        {
+            m_input = input;
+        }
         public void Enter()
         {
-            throw new System.NotImplementedException();
+            Debug.Log("IN In GameState");
+            Time.timeScale = 1f; // for safety measures, it updates timescale here
+            m_input.EnablePlayerInput();
         }
 
         public void Update()
         {
-            throw new System.NotImplementedException();
         }
 
         public void Exit()
         {
-            throw new System.NotImplementedException();
+            m_input.DisablePlayerInput();
         }
     }
 }
