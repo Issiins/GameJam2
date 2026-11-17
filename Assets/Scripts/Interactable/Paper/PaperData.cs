@@ -2,7 +2,7 @@
 
 namespace Paper
 {
-    [CreateAssetMenu(fileName = "PaperData", menuName = "ScriptableObjects/PaperData", order = 1)]
+    [CreateAssetMenu(fileName = "PaperData", menuName = "Data/Paper Data", order = 1)]
     public class PaperData : ScriptableObject
     {
         [field:SerializeField]public PaperType Type { get; private set; }
