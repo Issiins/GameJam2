@@ -6,7 +6,7 @@ namespace Paper.Origami
     [RequireComponent(typeof(Rigidbody), typeof(Collider), typeof(MeshRenderer))]
     public class Ball : MonoBehaviour, IOrigami
     {
-        [SerializeField] private PaperData m_paperData;
+        private PaperData m_paperData;
         private MeshRenderer m_meshRenderer;
         public PaperData paperData =>  m_paperData;
 
@@ -19,7 +19,7 @@ namespace Paper.Origami
         public void SetPaperData(PaperData paperData)
         {
             m_paperData = paperData;
-            m_meshRenderer.sharedMaterial = paperData.Material;
+            m_meshRenderer.sharedMaterial = m_paperData.Material;
             Rigidbody rb = GetComponent<Rigidbody>();
             rb.mass = paperData.Mass;
         }

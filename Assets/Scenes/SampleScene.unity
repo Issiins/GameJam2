@@ -1541,6 +1541,14 @@ PrefabInstance:
       propertyPath: m_craftUI
       value: 
       objectReference: {fileID: 544507226}
+    - target: {fileID: 7338934346422855500, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+      propertyPath: m_SlopeLimit
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7338934346422855500, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+      propertyPath: m_StepOffset
+      value: 0.06
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

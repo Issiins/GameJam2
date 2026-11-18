@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3db3c45e582c4802a7cb436e9536f75a, type: 3}
-  m_Name: BluePaper
+  m_Name: BluePaperData
   m_EditorClassIdentifier: Assembly-CSharp::Paper.PaperData
   <Type>k__BackingField: 2
   <Mass>k__BackingField: 0.1

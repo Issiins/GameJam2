@@ -13,6 +13,7 @@ namespace Paper.Crafting
         [SerializeField] private Sprite m_paperImage;
         [SerializeField] private TMP_Text m_title;
         [SerializeField] private TMP_Text m_price;
+        private PaperType m_currentlySelected;
         private OrigamiInstance m_origamiInstance;
         private Button m_panelButton; 
         private PaperCounter m_paperCounter; 
@@ -23,7 +24,6 @@ namespace Paper.Crafting
             m_paperCounter = paperCounter;
             m_origamiContainer = container;
             m_origamiInstance = origami;
-            m_origamiInstance.SetPaperType(PaperType.White);
             if(origami.data.Icon != null) m_foldingImage = origami.data.Icon;
             m_title.text = origami.data.Title;
             m_price.text = FormatPriceText(origami.data.Price);
@@ -43,6 +43,8 @@ namespace Paper.Crafting
 
         private void OnCraftingButtonPressed()
         {
+            // TODO get selected paper type
+            m_origamiInstance.SetPaperType(PaperType.White);
             m_origamiContainer.TryCraft(m_origamiInstance, m_paperCounter);
         }
     }

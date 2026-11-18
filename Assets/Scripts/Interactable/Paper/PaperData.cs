@@ -10,5 +10,9 @@ namespace Paper
         [field:SerializeField]public bool IsBreakable { get; private set; }
         [field:SerializeField]public bool IsFloating { get; private set; }
         [field:SerializeField]public Material Material { get; private set; }
+        public override string ToString()
+        {
+            return $"Current selected data: {name}";
+        }
     }
 }

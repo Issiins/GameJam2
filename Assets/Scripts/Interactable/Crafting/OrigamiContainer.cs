@@ -23,7 +23,6 @@ namespace Paper.Crafting
             {
                 return false;
             }
-            Debug.Log("Crafted" + origamiInstance.data.Title);
             m_inventoryController.AddItem(origamiInstance);
             return true;
         }
