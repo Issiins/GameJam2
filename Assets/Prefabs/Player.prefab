@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 7338934346422855500}
   - component: {fileID: 261336464970764407}
   - component: {fileID: 8433716701417899405}
+  - component: {fileID: 4180046918749658684}
+  - component: {fileID: 3827269976206579918}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -88,6 +90,33 @@ MonoBehaviour:
   m_speed: 5
   m_gravity: -9.81
   m_jumpVelocity: 5.5
+--- !u!114 &4180046918749658684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92628221213055176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b6531c4569348ce8aee2fc703660b0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Paper.UIStateMachine
+  m_input: {fileID: 261336464970764407}
+  m_craftUI: {fileID: 0}
+--- !u!114 &3827269976206579918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92628221213055176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f63522b4a324ef2935d839d59bc0a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.InventoryController
+  m_inventory: []
 --- !u!1 &807124299170250091
 GameObject:
   m_ObjectHideFlags: 0

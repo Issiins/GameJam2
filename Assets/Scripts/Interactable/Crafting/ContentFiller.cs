@@ -8,12 +8,13 @@ namespace Paper.Crafting
     {
         [SerializeField] private GameObject m_panelTemplate;
         [SerializeField] private PaperCounter m_paperCounter;
+        [SerializeField] private InventoryController m_inventoryController;
         private List<FoldingContent> content = new();
         private Transform m_contentPosition;
         private OrigamiContainer m_origamiContainer;
         private void Start()
         {
-            m_origamiContainer = new OrigamiContainer();
+            m_origamiContainer = new OrigamiContainer(m_inventoryController);
             var instances = m_origamiContainer.OrigamiInstances;
             m_contentPosition = gameObject.transform;
             FillContent(instances);

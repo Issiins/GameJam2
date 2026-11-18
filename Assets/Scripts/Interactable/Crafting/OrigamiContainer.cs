@@ -7,8 +7,10 @@ namespace Paper.Crafting
     {
         private List<OrigamiInstance> m_origamiInstances = new();
         public List<OrigamiInstance> OrigamiInstances =>  m_origamiInstances;
-        public OrigamiContainer()
+        private InventoryController m_inventoryController;
+        public OrigamiContainer(InventoryController inventoryController)
         {
+            m_inventoryController = inventoryController;
             OrigamiFactory factory = new OrigamiFactory();
             foreach(var origamiInstance in factory.GetOrigamiInstances)
                 m_origamiInstances.Add(origamiInstance);
@@ -22,6 +24,7 @@ namespace Paper.Crafting
                 return false;
             }
             Debug.Log("Crafted" + origamiInstance.data.Title);
+            m_inventoryController.AddItem(origamiInstance);
             return true;
         }
     }

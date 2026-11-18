@@ -1,7 +1,9 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace Paper.Crafting
 {
+    [Serializable]
     public class OrigamiInstance
     {
         public OrigamiData data { get; }
