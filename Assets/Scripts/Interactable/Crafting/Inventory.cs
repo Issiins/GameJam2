@@ -5,9 +5,8 @@ namespace Paper.Crafting
 {
     public class InventoryController : MonoBehaviour
     {
-        private const int k_inventoryCapacity = 3; 
-        [SerializeField] OrigamiInstance[] m_inventory;
-
+        private const byte k_inventoryCapacity = 3; 
+        OrigamiInstance[] m_inventory;
         private void Awake()
         {
             m_inventory = new OrigamiInstance[k_inventoryCapacity];
@@ -31,5 +30,12 @@ namespace Paper.Crafting
             m_inventory[itemSlotIndex] = null;
             return true;
         }
+
+        public OrigamiInstance GetItem(int itemSlotIndex)
+        {
+            return m_inventory[itemSlotIndex];
+        }
+
+        public byte GetCapacity => k_inventoryCapacity;
     }
 }

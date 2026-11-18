@@ -12,6 +12,8 @@ public class InputController : MonoBehaviour
         public const string Jump = "Player/Jump";
         public const string Interact = "Player/Interact";
         public const string Crafting = "UI/Crafting";
+        public const string ScrollUp = "Player/ScrollNext";
+        public const string ScrollDown = "Player/ScrollPrevious";
     }
 
     private static class InputMapNames
@@ -24,12 +26,16 @@ public class InputController : MonoBehaviour
     private InputAction m_jump;
     private InputAction m_interact;
     private InputAction m_crafting;
+    private InputAction m_scrollNext;
+    private InputAction m_scrollPrevious;
 
     public Vector2 MovingDirection =>  m_moving.ReadValue<Vector2>();
     public Vector2 LookDirection => m_look.ReadValue<Vector2>();
     public bool WasJumpPressed => m_jump.WasPressedThisFrame();
     public bool WasInteractPressed => m_interact.WasPressedThisFrame();
     public bool WasCraftingPressed => m_crafting.WasPressedThisFrame();
+    public bool WasScrollForward => m_scrollNext.WasPerformedThisFrame();
+    public bool WasScrollDown => m_scrollPrevious.WasPerformedThisFrame();
     
     private void Awake()
     {
@@ -38,6 +44,8 @@ public class InputController : MonoBehaviour
         m_jump = InputSystem.actions.FindAction(ActionNames.Jump);
         m_interact = InputSystem.actions.FindAction(ActionNames.Interact);
         m_crafting = InputSystem.actions.FindAction(ActionNames.Crafting);
+        m_scrollNext = InputSystem.actions.FindAction(ActionNames.ScrollUp);
+        m_scrollPrevious = InputSystem.actions.FindAction(ActionNames.ScrollDown);
     }
 
     public void EnablePlayerInput()

@@ -1177,36 +1177,10 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 92628221213055176, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
   m_PrefabInstance: {fileID: 2867176393929136780}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1723996383 stripped
+--- !u!114 &1723996390 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 261336464970764407, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3827269976206579918, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
   m_PrefabInstance: {fileID: 2867176393929136780}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1723996381}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0149bbc4caa81574894554c717b353a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputController
---- !u!114 &1723996386
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1723996381}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b6531c4569348ce8aee2fc703660b0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Paper.UIStateMachine
-  m_input: {fileID: 1723996383}
-  m_craftUI: {fileID: 544507226}
---- !u!114 &1723996390
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1723996381}
   m_Enabled: 1
@@ -1214,7 +1188,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f63522b4a324ef2935d839d59bc0a54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.InventoryController
-  m_inventory: []
+--- !u!114 &1723996391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723996381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04228a43e6ad40828bccc7c23a739ad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.InventoryScroll
 --- !u!1 &2137174345
 GameObject:
   m_ObjectHideFlags: 0
@@ -1439,16 +1424,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4180046918749658684, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
+      propertyPath: m_craftUI
+      value: 
+      objectReference: {fileID: 544507226}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 92628221213055176, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1723996386}
-    - targetCorrespondingSourceObject: {fileID: 92628221213055176, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1723996390}
+      addedObject: {fileID: 1723996391}
   m_SourcePrefab: {fileID: 100100000, guid: cd5e00555924018448118f9ebcc68d36, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
