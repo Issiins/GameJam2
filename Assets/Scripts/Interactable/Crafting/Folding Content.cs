@@ -18,9 +18,11 @@ namespace Paper.Crafting
         private Button m_panelButton; 
         private PaperCounter m_paperCounter; 
         private OrigamiContainer m_origamiContainer;
+        private ColorSelector m_colorSelector;
 
-        public void SetValues(PaperCounter paperCounter, OrigamiContainer container, OrigamiInstance origami)
+        public void SetValues(PaperCounter paperCounter, OrigamiContainer container, OrigamiInstance origami,ColorSelector colorSelector)
         {
+            m_colorSelector = colorSelector;
             m_paperCounter = paperCounter;
             m_origamiContainer = container;
             m_origamiInstance = origami;
@@ -43,8 +45,8 @@ namespace Paper.Crafting
 
         private void OnCraftingButtonPressed()
         {
-            // TODO get selected paper type
-            m_origamiInstance.SetPaperType(PaperType.White);
+            var selectedPaperType = m_colorSelector.GetCurrentPaperType();
+            m_origamiInstance.SetPaperType(selectedPaperType);
             m_origamiContainer.TryCraft(m_origamiInstance, m_paperCounter);
         }
     }

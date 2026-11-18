@@ -9,6 +9,7 @@ namespace Paper.Crafting
         [SerializeField] private GameObject m_panelTemplate;
         [SerializeField] private PaperCounter m_paperCounter;
         [SerializeField] private InventoryController m_inventoryController;
+        [SerializeField] private ColorSelector m_colorSelector;
         private List<FoldingContent> content = new();
         private Transform m_contentPosition;
         private OrigamiContainer m_origamiContainer;
@@ -27,7 +28,7 @@ namespace Paper.Crafting
                 GameObject origami = Instantiate(m_panelTemplate.gameObject, m_contentPosition, false);
                 var origamiUi = origami.GetComponent<FoldingContent>();
                 content.Add(origamiUi);
-                origamiUi.SetValues(m_paperCounter,m_origamiContainer ,instance);
+                origamiUi.SetValues(m_paperCounter,m_origamiContainer ,instance, m_colorSelector);
             }
         }
         
