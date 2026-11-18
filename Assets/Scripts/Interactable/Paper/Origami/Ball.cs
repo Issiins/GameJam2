@@ -13,12 +13,11 @@ namespace Paper.Origami
         private void Awake()
         {
             m_meshRenderer = GetComponent<MeshRenderer>();
-            SetPaperData(paperData);
         }
 
-        public void SetPaperData(PaperData paperData)
+        public void SetPaperData(PaperData newPaperData)
         {
-            m_paperData = paperData;
+            m_paperData = newPaperData;
             m_meshRenderer.sharedMaterial = m_paperData.Material;
             Rigidbody rb = GetComponent<Rigidbody>();
             rb.mass = paperData.Mass;

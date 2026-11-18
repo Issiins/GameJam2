@@ -1,5 +1,7 @@
 ﻿using System;
+using Paper;
 using Paper.Crafting;
+using UnityEditor;
 using UnityEngine;
 
 namespace DefaultNamespace
@@ -14,7 +16,6 @@ namespace DefaultNamespace
         {
             m_inputController = GetComponent<InputController>();
             m_inventory = GetComponent<InventoryController>();
-            GetItem();
         }
 
         private void Update()
@@ -23,6 +24,8 @@ namespace DefaultNamespace
                 SelectNextItem();
             else if(m_inputController.WasScrollDown)
                 SelectPreviousItem();
+            if(m_inputController.WasSpawnPressed)
+                SpawnItem();
         }
 
         private void SelectNextItem()
@@ -30,21 +33,25 @@ namespace DefaultNamespace
             m_currentIndex++;
             if(m_currentIndex > m_inventory.GetCapacity-1) 
                 m_currentIndex = 0;
-            GetItem();
         }
 
         private void SelectPreviousItem() {
             m_currentIndex--;
             if(m_currentIndex < 0) 
                 m_currentIndex = (sbyte) (m_inventory.GetCapacity-1);
-            GetItem();
         }
-
-        private void GetItem()
+        private bool SpawnItem()
         {
             var item = m_inventory.GetItem(m_currentIndex);
-            string itemName = item == null ? "Empty" : item.data.Title;
-            Debug.Log($"Selected {m_currentIndex}, current item {itemName}");
+            if(item == null) return false;
+            var spawningPos = new Vector3(
+                transform.position.x, transform.position.y + 5f, transform.position.z);
+            var origamiObject = Instantiate(item.data.CraftableObject, spawningPos, 
+                item.data.CraftableObject.transform.rotation, transform.parent);
+            var paperData = PaperDataRegistry.GetInstance().GetPaperData(item.paperType);
+            origamiObject.GetComponent<IOrigami>().SetPaperData(paperData);
+            m_inventory.RemoveItem(m_currentIndex);
+            return true;
         }
     }
 }

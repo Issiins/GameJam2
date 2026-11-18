@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8433716701417899405}
   - component: {fileID: 4180046918749658684}
   - component: {fileID: 3827269976206579918}
+  - component: {fileID: 6880090222278865622}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -58,8 +59,8 @@ CharacterController:
   serializedVersion: 3
   m_Height: 1.8
   m_Radius: 0.45
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
+  m_SlopeLimit: 25
+  m_StepOffset: 0.06
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
@@ -116,7 +117,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f63522b4a324ef2935d839d59bc0a54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.InventoryController
-  m_inventory: []
+--- !u!114 &6880090222278865622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92628221213055176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04228a43e6ad40828bccc7c23a739ad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.InventoryScroll
 --- !u!1 &807124299170250091
 GameObject:
   m_ObjectHideFlags: 0

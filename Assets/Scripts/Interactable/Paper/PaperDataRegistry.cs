@@ -15,7 +15,6 @@ namespace Paper
             m_rawPaperData = new PaperData[dataArray.Length];
             foreach (var data in dataArray)
             {
-                Debug.Log(data);
                 m_rawPaperData[(int)data.Type] = data;
             }
         }
@@ -27,7 +26,6 @@ namespace Paper
         }
         public PaperData GetPaperData(PaperType type)
         {
-            Debug.Log((int)(type) + " " + m_rawPaperData[(int)type]);
             return m_rawPaperData[(int)type];
         }
         public PaperData[] GetAllPaperData()
