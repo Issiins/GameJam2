@@ -11,7 +11,8 @@ namespace Paper
         [SerializeField] InputController m_inputController;
         [SerializeField] PaperCounter m_paperCounter;
         [SerializeField] Material m_highlightMaterial;
-
+        private MeshRenderer m_highlightedRenderer;
+        private Material m_originalMaterial;
         private void Awake()
         {
             origin = transform.parent;
@@ -20,20 +21,42 @@ namespace Paper
         private void Update()
         {
             var hit = Physics.Raycast(origin.position, origin.forward, out RaycastHit hitInfo, m_shootingDistance,m_interactableLayerMask);
-            Debug.DrawRay(origin.position, origin.forward*m_shootingDistance,hit ?  Color.green : Color.red, 5f);
-            if(!hit) return;
-            if (!m_inputController.WasInteractPressed)
+            if (!hit || !hitInfo.collider.TryGetComponent(out IPickable pickable))
             {
-                Debug.Log("Object got hit but not interacted");
+                ClearHighlight();
                 return;
             }
-            if (!hitInfo.collider.TryGetComponent(out IPickable pickable))
+            if (hitInfo.collider.TryGetComponent(out MeshRenderer mr))
             {
-                Debug.Log("Failed to get interface component");
-                return;
+                SetHighlight(mr);
             }
+            if (!m_inputController.WasInteractPressed) return;
+            ClearHighlight();
             m_paperCounter.Add(pickable.PaperType, pickable.PaperAmount);
             pickable.PickUp();
+        }
+        private void SetHighlight(MeshRenderer mr)
+        {
+            if (mr == m_highlightedRenderer) return;
+            ClearHighlight();
+            m_highlightedRenderer = mr;
+            m_originalMaterial = mr.sharedMaterial;
+            mr.sharedMaterial = m_highlightMaterial;
+        }
+
+        private void ClearHighlight()
+        {
+            if (m_highlightedRenderer != null)
+            {
+                m_highlightedRenderer.sharedMaterial = m_originalMaterial;
+            }
+            m_highlightedRenderer = null;
+            m_originalMaterial = null;
+        }
+
+        private void OnDisable()
+        {
+            ClearHighlight();
         }
     }
 }
