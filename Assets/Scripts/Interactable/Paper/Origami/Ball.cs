@@ -7,8 +7,12 @@ namespace Paper.Origami
     public class Ball : MonoBehaviour, IOrigami
     {
         [SerializeField] private BoxCollider m_pickingRangeCollider;
+        [SerializeField] private PaperData m_debugPaperData;
+        [SerializeField] private float m_baseAnglularDamping;
         private PaperData m_paperData;
         private MeshRenderer m_meshRenderer;
+        private Collider m_objectCollider;
+        private Rigidbody m_rigidbody;
         public PaperData paperData =>  m_paperData;
         public BoxCollider PickingCollider => m_pickingRangeCollider;
         public byte PaperAmount { get; set; }
@@ -17,17 +21,25 @@ namespace Paper.Origami
         private void Awake()
         {
             m_meshRenderer = GetComponent<MeshRenderer>();
+            m_objectCollider = GetComponent<Collider>();
+            m_rigidbody = GetComponent<Rigidbody>();
+            SetPaperData(m_debugPaperData, 1);
         }
 
         public void SetPaperData(PaperData newPaperData,  byte paperAmount)
         {
+            if(paperData != null) return;
             PaperAmount = paperAmount;
             m_paperData = newPaperData;
-            m_meshRenderer.sharedMaterial = m_paperData.Material;
-            Rigidbody rb = GetComponent<Rigidbody>();
-            rb.mass = paperData.Mass;
+            m_meshRenderer.sharedMaterial = newPaperData.Material;
+            SetRigidbodyProperties(newPaperData);
         }
 
+        private void SetRigidbodyProperties(PaperData data)
+        {
+            m_rigidbody.mass = data.Mass;
+            m_rigidbody.angularDamping = m_baseAnglularDamping / data.Mass;
+        }
         public void PickUp()
         {
             Destroy(gameObject);
