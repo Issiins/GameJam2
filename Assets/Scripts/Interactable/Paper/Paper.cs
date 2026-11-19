@@ -6,6 +6,8 @@ namespace Paper
     public class Paper : MonoBehaviour, IPickable, IPaper
     {
         [SerializeField] private PaperData m_paperData;
+        [SerializeField] private BoxCollider m_pickingRangeCollider;
+        public BoxCollider PickingCollider => m_pickingRangeCollider;
         public byte PaperAmount { get; set; } = 1;
         public PaperType PaperType => m_paperData.Type;
         public float Mass => m_paperData.Mass;

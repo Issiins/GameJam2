@@ -1,8 +1,10 @@
-﻿namespace Paper
+﻿using UnityEngine;
+namespace Paper
 {
     public interface IPickable
     {
-        byte PaperAmount { get; set; }
+        BoxCollider PickingCollider { get; }
+        byte PaperAmount { get; }
         PaperType PaperType { get; }
         public void PickUp();
     }
