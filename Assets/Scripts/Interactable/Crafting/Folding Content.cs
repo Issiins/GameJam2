@@ -9,8 +9,8 @@ namespace Paper.Crafting
 {
     public class FoldingContent : MonoBehaviour
     {
-        [SerializeField] private Sprite m_foldingImage;
-        [SerializeField] private Sprite m_paperImage;
+        [SerializeField] private Image m_foldingImage;
+        [SerializeField] private Image m_paperImage;
         [SerializeField] private TMP_Text m_title;
         [SerializeField] private TMP_Text m_price;
         private PaperType m_currentlySelected;
@@ -26,7 +26,7 @@ namespace Paper.Crafting
             m_paperCounter = paperCounter;
             m_origamiContainer = container;
             m_origamiInstance = origami;
-            if(origami.data.Icon != null) m_foldingImage = origami.data.Icon;
+            if(origami.data.Icon != null) m_foldingImage.sprite = origami.data.Icon;
             m_title.text = origami.data.Title;
             m_price.text = FormatPriceText(origami.data.Price);
             m_panelButton.onClick.AddListener(OnCraftingButtonPressed);

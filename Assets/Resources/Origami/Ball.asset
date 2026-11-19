@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c27871f025ee4f08b7a5dc74e7e0dabd, type: 3}
   m_Name: Ball
   m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.OrigamiData
-  <Icon>k__BackingField: {fileID: 0}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 959f011fcf944b443a0c786ee127a141, type: 3}
   <Title>k__BackingField: Ball
   <Price>k__BackingField: 1
   <CraftableObject>k__BackingField: {fileID: 5362518209775209626, guid: 67701a79bcbaa5346b4c3c00ad463331, type: 3}
