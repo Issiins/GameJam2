@@ -5,7 +5,8 @@ namespace Paper.Crafting
 {
     public class InventoryController : MonoBehaviour
     {
-        private const byte k_inventoryCapacity = 3; 
+        private const byte k_inventoryCapacity = 3;
+        public event Action onInventoryChanged;
         OrigamiInstance[] m_inventory;
         private void Awake()
         {
@@ -18,7 +19,7 @@ namespace Paper.Crafting
             {
                 if (m_inventory[i] != null) continue;
                 m_inventory[i] = item;
-                Debug.Log("Added " + item.data.Title + $" to the {i} slot");
+                onInventoryChanged?.Invoke();
                 return true;
             }
             return false;
@@ -28,6 +29,7 @@ namespace Paper.Crafting
         {
             if(m_inventory[itemSlotIndex] == null) return false;
             m_inventory[itemSlotIndex] = null;
+            onInventoryChanged?.Invoke();
             return true;
         }
 

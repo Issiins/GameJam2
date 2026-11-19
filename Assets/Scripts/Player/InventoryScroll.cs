@@ -11,6 +11,8 @@ namespace DefaultNamespace
         private sbyte m_currentIndex;
         InputController m_inputController;
         InventoryController m_inventory;
+        public event Action<int> onSelectionChanged;
+        public int CurrentIndex => m_currentIndex;
 
         private void Awake()
         {
@@ -33,12 +35,14 @@ namespace DefaultNamespace
             m_currentIndex++;
             if(m_currentIndex > m_inventory.GetCapacity-1) 
                 m_currentIndex = 0;
+            onSelectionChanged?.Invoke(m_currentIndex);
         }
 
         private void SelectPreviousItem() {
             m_currentIndex--;
             if(m_currentIndex < 0) 
                 m_currentIndex = (sbyte) (m_inventory.GetCapacity-1);
+            onSelectionChanged?.Invoke(m_currentIndex);
         }
         private bool SpawnItem()
         {
