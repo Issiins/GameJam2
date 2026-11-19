@@ -10,6 +10,7 @@ namespace Paper
         [SerializeField] LayerMask m_interactableLayerMask;
         [SerializeField] InputController m_inputController;
         [SerializeField] PaperCounter m_paperCounter;
+        [SerializeField] Material m_highlightMaterial;
 
         private void Awake()
         {
@@ -31,8 +32,7 @@ namespace Paper
                 Debug.Log("Failed to get interface component");
                 return;
             }
-            if(pickable is IPaper paper)
-                m_paperCounter.Add(paper.PaperType);
+            m_paperCounter.Add(pickable.PaperType, pickable.PaperAmount);
             pickable.PickUp();
         }
     }

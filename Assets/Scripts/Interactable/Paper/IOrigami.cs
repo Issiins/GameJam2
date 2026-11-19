@@ -1,8 +1,8 @@
 ﻿namespace Paper
 {
-    public interface IOrigami
+    public interface IOrigami : IPickable
     {
         PaperData paperData { get; }
-        void SetPaperData(PaperData paperData);
+        void SetPaperData(PaperData paperData, byte paperAmount);
     }
 }

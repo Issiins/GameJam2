@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3158761300425395772}
   - component: {fileID: 6479173611111047856}
   - component: {fileID: -112429070616318050}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}

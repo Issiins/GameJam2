@@ -53,7 +53,7 @@ namespace DefaultNamespace
             var origamiObject = Instantiate(item.data.CraftableObject, spawningPos, 
                 item.data.CraftableObject.transform.rotation, transform.parent);
             var paperData = PaperDataRegistry.GetInstance().GetPaperData(item.paperType);
-            origamiObject.GetComponent<IOrigami>().SetPaperData(paperData);
+            origamiObject.GetComponent<IOrigami>().SetPaperData(paperData, (byte) item.data.Price);
             m_inventory.RemoveItem(m_currentIndex);
             return true;
         }

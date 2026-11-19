@@ -8,12 +8,11 @@ namespace Paper
     public class PaperCounter : MonoBehaviour
     {
         private readonly Dictionary<PaperType, byte> m_paperCounts = new(); 
-        public event Action<PaperType, byte> CountChanged; // For future UI implementation 
+        public event Action<PaperType, byte> CountChanged;
         public byte Get(PaperType paperType) => m_paperCounts.GetValueOrDefault(paperType);
         public void Add(PaperType paperType, byte amount = 1)
         {
             m_paperCounts[paperType] = (byte)(Get(paperType) + amount);
-            Debug.Log($"Added {amount} paper counter to {paperType}, current count: {m_paperCounts[paperType]}");
             CountChanged?.Invoke(paperType, m_paperCounts[paperType]);
         }
 
