@@ -23,11 +23,11 @@ namespace Paper.Origami
         public BoxCollider PickingCollider => m_pickingRangeCollider;
         public byte PaperAmount { get; set; }
         public PaperType PaperType => m_paperData.Type;
-        public PaperData paperData { get; }
+        public PaperData paperData => m_paperData;
 
         private void Awake()
         {
-            m_meshRenderer = GetComponent<MeshRenderer>();
+            m_meshRenderer = GetComponentInChildren<MeshRenderer>();
             m_objectCollider = GetComponent<Collider>();
             m_rigidbody = GetComponent<Rigidbody>();
             m_paperCounter = FindAnyObjectByType<PaperCounter>();
@@ -92,7 +92,7 @@ namespace Paper.Origami
             var forwardMotion = forward * m_glideSpeed;
             var downMotion = Vector3.down * (m_sinkSpeed * data.Mass);
             m_glideVelocity = forwardMotion + downMotion;
-
+            Debug.Log($"forward {forward}, glideVelocity {m_glideVelocity}, mass {data.Mass}");
             m_isGliding = true;
             m_rigidbody.useGravity = false;
             m_rigidbody.linearVelocity = m_glideVelocity;
