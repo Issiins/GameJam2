@@ -13,6 +13,7 @@ namespace Paper.Origami
         [SerializeField] private float m_glideSpeed;
         [SerializeField] private float m_sinkSpeed;
         [SerializeField] private float m_maxGlideMass;
+        private PaperCounter m_paperCounter;
         private PaperData m_paperData;
         private MeshRenderer m_meshRenderer;
         private Collider m_objectCollider;
@@ -29,6 +30,7 @@ namespace Paper.Origami
             m_meshRenderer = GetComponent<MeshRenderer>();
             m_objectCollider = GetComponent<Collider>();
             m_rigidbody = GetComponent<Rigidbody>();
+            m_paperCounter = FindAnyObjectByType<PaperCounter>();
         }
 
         private void FixedUpdate()
@@ -40,6 +42,11 @@ namespace Paper.Origami
         }
         private void OnCollisionEnter(Collision collision)
         {
+            if (collision.gameObject.layer == LayerMask.NameToLayer("Water") && paperData.IsBreakable)
+            {
+                m_paperCounter.Add(PaperType, PaperAmount);
+                PickUp();
+            }
             StopGliding();
         }
         
