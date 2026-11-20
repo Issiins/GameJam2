@@ -208,3 +208,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paper.Origami.Ball
   m_pickingRangeCollider: {fileID: 6600373841071312560}
+  m_debugPaperData: {fileID: 0}
+  m_baseAnglularDamping: 5

@@ -23,6 +23,7 @@ namespace Paper.Origami
             m_meshRenderer = GetComponent<MeshRenderer>();
             m_objectCollider = GetComponent<Collider>();
             m_rigidbody = GetComponent<Rigidbody>();
+            if(m_debugPaperData == null) return;
             SetPaperData(m_debugPaperData, 1);
         }
 
