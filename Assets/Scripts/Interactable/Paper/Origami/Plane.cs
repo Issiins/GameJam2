@@ -20,7 +20,9 @@ namespace Paper.Origami
         private Rigidbody m_rigidbody;
         private bool m_isGliding;
         private Vector3 m_glideVelocity;
+        private IOrigami origamiImplementation;
         public BoxCollider PickingCollider => m_pickingRangeCollider;
+        public event Action<Collider> Removed;
         public byte PaperAmount { get; set; }
         public PaperType PaperType => m_paperData.Type;
         public PaperData paperData => m_paperData;
@@ -52,6 +54,7 @@ namespace Paper.Origami
         
         public void PickUp()
         {
+            Removed?.Invoke(m_objectCollider);
             Destroy(gameObject);
         }
         public void SetPaperData(PaperData newPaperData, byte paperAmount)
@@ -92,7 +95,6 @@ namespace Paper.Origami
             var forwardMotion = forward * m_glideSpeed;
             var downMotion = Vector3.down * (m_sinkSpeed * data.Mass);
             m_glideVelocity = forwardMotion + downMotion;
-            Debug.Log($"forward {forward}, glideVelocity {m_glideVelocity}, mass {data.Mass}");
             m_isGliding = true;
             m_rigidbody.useGravity = false;
             m_rigidbody.linearVelocity = m_glideVelocity;

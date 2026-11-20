@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6600373841071312560}
   m_Layer: 6
   m_Name: Collider
-  m_TagString: Untagged
+  m_TagString: ReachZone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

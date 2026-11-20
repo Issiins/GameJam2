@@ -13,6 +13,7 @@ namespace Paper.Origami
         private MeshRenderer m_meshRenderer;
         private Collider m_objectCollider;
         private Rigidbody m_rigidbody;
+        public event Action<Collider> Removed;
         public PaperData paperData =>  m_paperData;
         public BoxCollider PickingCollider => m_pickingRangeCollider;
         public byte PaperAmount { get; set; }
@@ -43,6 +44,7 @@ namespace Paper.Origami
         }
         public void PickUp()
         {
+            Removed?.Invoke(m_objectCollider);
             Destroy(gameObject);
         }
     }

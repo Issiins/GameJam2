@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 6880090222278865622}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -374,5 +374,9 @@ MonoBehaviour:
   m_interactableLayerMask:
     serializedVersion: 2
     m_Bits: 64
+  m_playerLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
   m_inputController: {fileID: 261336464970764407}
   m_paperCounter: {fileID: 2401025300235064978}
+  m_highlightMaterial: {fileID: 0}
