@@ -642,6 +642,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManagement.AudioMixerManager
   m_soundInterpolation: 20
   m_audioMixer: {fileID: 24100000, guid: f585965c419c8f745bda15ab830d8ff2, type: 2}
+  m_volumeSlider: {fileID: 0}
 --- !u!4 &189049411
 Transform:
   m_ObjectHideFlags: 0
@@ -1921,10 +1922,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 1538280567}
   m_HandleRect: {fileID: 1296364640}
   m_Direction: 0
-  m_MinValue: 0
-  m_MaxValue: 10
+  m_MinValue: 0.1
+  m_MaxValue: 3
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1.5
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2514,7 +2515,7 @@ GameObject:
   - component: {fileID: 735292261}
   - component: {fileID: 735292260}
   m_Layer: 5
-  m_Name: Settings
+  m_Name: GamePause
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2828,6 +2829,7 @@ GameObject:
   m_Component:
   - component: {fileID: 787399867}
   - component: {fileID: 787399868}
+  - component: {fileID: 787399869}
   m_Layer: 5
   m_Name: Wrapper
   m_TagString: Untagged
@@ -2882,6 +2884,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &787399869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787399866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b32ec04c56344c34a3c3bda94c89fccf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManagement.SettingsMenu
+  m_sensitivitySlider: {fileID: 535687092}
 --- !u!1 &811246874
 GameObject:
   m_ObjectHideFlags: 0
@@ -6858,11 +6873,11 @@ SceneRoots:
   - {fileID: 351512196}
   - {fileID: 5618709198587224371}
   - {fileID: 414254357}
-  - {fileID: 1615640261}
-  - {fileID: 1041837468}
-  - {fileID: 189049411}
-  - {fileID: 832575519}
   - {fileID: 1036052362}
   - {fileID: 1201677595}
   - {fileID: 1882907257}
   - {fileID: 171955543}
+  - {fileID: 1615640261}
+  - {fileID: 1041837468}
+  - {fileID: 189049411}
+  - {fileID: 832575519}
