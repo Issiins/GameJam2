@@ -1,4 +1,5 @@
 ﻿using System;
+using GameManagement;
 using Paper;
 using Paper.Crafting;
 using UnityEditor;
@@ -8,6 +9,7 @@ namespace DefaultNamespace
 {
     public class InventoryScroll : MonoBehaviour
     {
+        [SerializeField] private AudioClip[] m_audioClips;
         private sbyte m_currentIndex;
         InputController m_inputController;
         InventoryController m_inventory;
@@ -32,6 +34,7 @@ namespace DefaultNamespace
         private void SelectNextItem()
         {
             m_currentIndex++;
+            SoundManager.instance.PlaySound(m_audioClips, transform, 1f);
             if(m_currentIndex > m_inventory.GetCapacity-1) 
                 m_currentIndex = 0;
             onSelectionChanged?.Invoke(m_currentIndex);
@@ -39,6 +42,7 @@ namespace DefaultNamespace
 
         private void SelectPreviousItem() {
             m_currentIndex--;
+            SoundManager.instance.PlaySound(m_audioClips, transform, 1f);
             if(m_currentIndex < 0) 
                 m_currentIndex = (sbyte) (m_inventory.GetCapacity-1);
             onSelectionChanged?.Invoke(m_currentIndex);
@@ -50,7 +54,8 @@ namespace DefaultNamespace
             var prefab = item.data.CraftableObject;
             var origamiObject = Instantiate(prefab, position, prefab.transform.rotation, transform.parent);
             var paperData = PaperDataRegistry.GetInstance().GetPaperData(item.paperType);
-            origamiObject.GetComponent<IOrigami>().SetPaperData(paperData, (byte) item.data.Price);
+            if (origamiObject.TryGetComponent(out IOrigami origami))
+                origami.SetPaperData(paperData, (byte)item.data.Price);
             m_inventory.RemoveItem(m_currentIndex);
             return true;
         }
