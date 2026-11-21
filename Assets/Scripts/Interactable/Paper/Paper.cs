@@ -8,6 +8,8 @@ namespace Paper
         [SerializeField] private PaperData m_paperData;
         [SerializeField] private BoxCollider m_pickingRangeCollider;
         public BoxCollider PickingCollider => m_pickingRangeCollider;
+        private MeshRenderer m_meshRenderer;
+        public MeshRenderer ObjectRenderer => m_meshRenderer;
         public byte PaperAmount { get; set; } = 1;
         public PaperType PaperType => m_paperData.Type;
         public float Mass => m_paperData.Mass;
@@ -18,9 +20,9 @@ namespace Paper
         {
             if (s_pickableLayer < 0)
                 s_pickableLayer = LayerMask.NameToLayer("Pickable Object");
-            var renderer = GetComponent<MeshRenderer>();
+            m_meshRenderer = GetComponentInChildren<MeshRenderer>();
             gameObject.layer = s_pickableLayer;
-            renderer.sharedMaterial = m_paperData.Material;
+            m_meshRenderer.sharedMaterial = m_paperData.Material;
         }
         public void PickUp()
         {

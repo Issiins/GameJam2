@@ -21,7 +21,9 @@ namespace Paper.Origami
         private bool m_isGliding;
         private Vector3 m_glideVelocity;
         private IOrigami origamiImplementation;
+        private IOrigami origamiImplementation1;
         public BoxCollider PickingCollider => m_pickingRangeCollider;
+        public MeshRenderer ObjectRenderer => m_meshRenderer;
         public event Action<Collider> Removed;
         public byte PaperAmount { get; set; }
         public PaperType PaperType => m_paperData.Type;

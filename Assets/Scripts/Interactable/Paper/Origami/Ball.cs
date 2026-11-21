@@ -16,6 +16,7 @@ namespace Paper.Origami
         public event Action<Collider> Removed;
         public PaperData paperData =>  m_paperData;
         public BoxCollider PickingCollider => m_pickingRangeCollider;
+        public MeshRenderer ObjectRenderer => m_meshRenderer;
         public byte PaperAmount { get; set; }
         public PaperType PaperType => m_paperData.Type;
 

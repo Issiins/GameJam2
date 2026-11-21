@@ -38,10 +38,9 @@ namespace Paper
                 ClearHighlight();
                 return;
             }
-            if (hitInfo.collider.TryGetComponent(out MeshRenderer mr))
-            {
-                SetHighlight(mr, m_highlightMaterial);
-            }
+
+            SetHighlight(pickable.ObjectRenderer, m_highlightMaterial);
+            
             if (!m_inputController.WasInteractPressed) return;
             ClearHighlight();
             m_paperCounter.Add(pickable.PaperType, pickable.PaperAmount);
