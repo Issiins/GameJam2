@@ -6,7 +6,7 @@ namespace Paper
     public abstract class StateMachine : MonoBehaviour
     {
         private IState m_currentState;
-
+        protected IState CurrentState => m_currentState; 
         protected void Update()
         {
             m_currentState?.Update();
