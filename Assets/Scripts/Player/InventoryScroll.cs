@@ -13,6 +13,7 @@ namespace DefaultNamespace
         InventoryController m_inventory;
         public event Action<int> onSelectionChanged;
         public int CurrentIndex => m_currentIndex;
+        public OrigamiInstance CurrentItem => m_inventory.GetItem(m_currentIndex);
 
         private void Awake()
         {
@@ -26,8 +27,6 @@ namespace DefaultNamespace
                 SelectNextItem();
             else if(m_inputController.WasScrollDown)
                 SelectPreviousItem();
-            if(m_inputController.WasSpawnPressed)
-                SpawnItem();
         }
 
         private void SelectNextItem()
@@ -44,14 +43,12 @@ namespace DefaultNamespace
                 m_currentIndex = (sbyte) (m_inventory.GetCapacity-1);
             onSelectionChanged?.Invoke(m_currentIndex);
         }
-        private bool SpawnItem()
+        public bool PlaceCurrentItem(Vector3 position)
         {
-            var item = m_inventory.GetItem(m_currentIndex);
+            var item = CurrentItem;
             if(item == null) return false;
-            var spawningPos = new Vector3(
-                transform.position.x, transform.position.y + 5f, transform.position.z);
-            var origamiObject = Instantiate(item.data.CraftableObject, spawningPos, 
-                item.data.CraftableObject.transform.rotation, transform.parent);
+            var prefab = item.data.CraftableObject;
+            var origamiObject = Instantiate(prefab, position, prefab.transform.rotation, transform.parent);
             var paperData = PaperDataRegistry.GetInstance().GetPaperData(item.paperType);
             origamiObject.GetComponent<IOrigami>().SetPaperData(paperData, (byte) item.data.Price);
             m_inventory.RemoveItem(m_currentIndex);

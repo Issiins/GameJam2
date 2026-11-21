@@ -29,7 +29,6 @@ public class InputController : MonoBehaviour
     private InputAction m_crafting;
     private InputAction m_scrollNext;
     private InputAction m_scrollPrevious;
-    private InputAction m_spawn;
 
     public Vector2 MovingDirection =>  m_moving.ReadValue<Vector2>();
     public Vector2 LookDirection => m_look.ReadValue<Vector2>();
@@ -38,7 +37,6 @@ public class InputController : MonoBehaviour
     public bool WasCraftingPressed => m_crafting.WasPressedThisFrame();
     public bool WasScrollForward => m_scrollNext.WasPerformedThisFrame();
     public bool WasScrollDown => m_scrollPrevious.WasPerformedThisFrame();
-    public bool WasSpawnPressed => m_spawn.WasPressedThisFrame();
     
     private void Awake()
     {
@@ -48,8 +46,7 @@ public class InputController : MonoBehaviour
         m_interact = InputSystem.actions.FindAction(ActionNames.Interact);
         m_crafting = InputSystem.actions.FindAction(ActionNames.Crafting);
         m_scrollNext = InputSystem.actions.FindAction(ActionNames.ScrollUp);
-        m_scrollPrevious = InputSystem.actions.FindAction(ActionNames.ScrollDown);
-        m_spawn = InputSystem.actions.FindAction(ActionNames.Spawn);
+        m_scrollPrevious = InputSystem.actions.FindAction(ActionNames.ScrollDown); ;
     }
 
     public void EnablePlayerInput()
