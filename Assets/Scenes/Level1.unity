@@ -642,7 +642,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManagement.AudioMixerManager
   m_soundInterpolation: 20
   m_audioMixer: {fileID: 24100000, guid: f585965c419c8f745bda15ab830d8ff2, type: 2}
-  m_volumeSlider: {fileID: 0}
+  m_volumeSlider: {fileID: 298453681}
 --- !u!4 &189049411
 Transform:
   m_ObjectHideFlags: 0
