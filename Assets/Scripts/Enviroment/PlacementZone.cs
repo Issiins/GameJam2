@@ -10,7 +10,7 @@ namespace Enviroment
         private MeshRenderer m_renderer;
         public MeshRenderer Renderer => m_renderer;
         public BoxCollider Range => m_range;
-        public Vector3 spawnPoint => m_spawnPoint.position;
+        public Transform spawnPoint => m_spawnPoint;
 
         private void Awake()
         {

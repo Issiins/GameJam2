@@ -47,12 +47,14 @@ namespace DefaultNamespace
                 m_currentIndex = (sbyte) (m_inventory.GetCapacity-1);
             onSelectionChanged?.Invoke(m_currentIndex);
         }
-        public bool PlaceCurrentItem(Vector3 position)
+        public bool PlaceCurrentItem(Transform spawnPoint)
         {
             var item = CurrentItem;
             if(item == null) return false;
             var prefab = item.data.CraftableObject;
-            var origamiObject = Instantiate(prefab, position, prefab.transform.rotation, transform.parent);
+            Quaternion yaw = Quaternion.Euler(0f, spawnPoint.eulerAngles.y, 0f);
+            Quaternion rotation = yaw * prefab.transform.rotation;
+            var origamiObject = Instantiate(prefab, spawnPoint.position, rotation, transform.parent);
             var paperData = PaperDataRegistry.GetInstance().GetPaperData(item.paperType);
             if (origamiObject.TryGetComponent(out IOrigami origami))
                 origami.SetPaperData(paperData, (byte)item.data.Price);
