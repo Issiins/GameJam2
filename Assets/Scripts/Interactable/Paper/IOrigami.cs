@@ -7,6 +7,7 @@ namespace Paper
     {
         PaperData paperData { get; }
         void SetPaperData(PaperData paperData, byte paperAmount);
+        void DestroyObject();
         event Action<Collider> Removed;
     }
 }

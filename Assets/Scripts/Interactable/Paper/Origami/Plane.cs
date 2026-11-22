@@ -44,13 +44,14 @@ namespace Paper.Origami
             m_rigidbody.linearVelocity = m_glideVelocity;
             m_rigidbody.MoveRotation(Quaternion.LookRotation(m_glideVelocity));
         }
+        public void DestroyObject()
+        {
+            Debug.Log("Plane got destroyed");
+            m_paperCounter.Add(PaperType, PaperAmount);
+            PickUp();
+        }
         private void OnCollisionEnter(Collision collision)
         {
-            if (collision.gameObject.layer == LayerMask.NameToLayer("Water") && paperData.IsBreakable)
-            {
-                m_paperCounter.Add(PaperType, PaperAmount);
-                PickUp();
-            }
             StopGliding();
         }
         

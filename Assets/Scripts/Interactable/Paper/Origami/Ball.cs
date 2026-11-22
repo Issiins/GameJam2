@@ -9,6 +9,7 @@ namespace Paper.Origami
         [SerializeField] private BoxCollider m_pickingRangeCollider;
         [SerializeField] private PaperData m_debugPaperData;
         [SerializeField] private float m_baseAnglularDamping;
+        private PaperCounter m_paperCounter;
         private PaperData m_paperData;
         private MeshRenderer m_meshRenderer;
         private Collider m_objectCollider;
@@ -25,6 +26,7 @@ namespace Paper.Origami
             m_meshRenderer = GetComponent<MeshRenderer>();
             m_objectCollider = GetComponent<Collider>();
             m_rigidbody = GetComponent<Rigidbody>();
+            m_paperCounter = FindAnyObjectByType<PaperCounter>();
             if(m_debugPaperData == null) return;
             SetPaperData(m_debugPaperData, 1);
         }
@@ -37,7 +39,11 @@ namespace Paper.Origami
             m_meshRenderer.sharedMaterial = newPaperData.Material;
             SetRigidbodyProperties(newPaperData);
         }
-
+        public void DestroyObject()
+        {
+            m_paperCounter.Add(PaperType, PaperAmount);
+            PickUp();
+        }
         private void SetRigidbodyProperties(PaperData data)
         {
             m_rigidbody.mass = data.Mass;
