@@ -13,6 +13,8 @@ namespace Paper.States
             Debug.Log("IN In GameState");
             Time.timeScale = 1f; // for safety measures, it updates timescale here
             m_input.EnablePlayerInput();
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
 
         public void Update()

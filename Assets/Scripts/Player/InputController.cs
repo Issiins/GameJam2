@@ -50,6 +50,7 @@ public class InputController : MonoBehaviour
         m_scrollNext = InputSystem.actions.FindAction(ActionNames.ScrollUp);
         m_scrollPrevious = InputSystem.actions.FindAction(ActionNames.ScrollDown);
         m_pause = InputSystem.actions.FindAction(ActionNames.Pause);
+        EnableAllInputs();
     }
 
     public void EnablePlayerInput()
@@ -61,13 +62,26 @@ public class InputController : MonoBehaviour
     {
         InputSystem.actions.FindActionMap(InputMapNames.Player).Disable();
     }
+
+    public void DisableUIInputs()
+    {
+        InputSystem.actions.FindAction(ActionNames.Crafting).Disable();
+        InputSystem.actions.FindAction(ActionNames.Interact).Disable();
+    }
+    public void EnableUIInputs()
+    {
+        InputSystem.actions.FindAction(ActionNames.Crafting).Enable();
+        InputSystem.actions.FindAction(ActionNames.Interact).Enable();
+    }
     public void EnableAllInputs()
     {
-        InputSystem.actions.Enable();
+        EnablePlayerInput();
+        EnableUIInputs();
     }
 
     public void DisableAllInputs()
     {
-        InputSystem.actions.Disable();
+        DisablePlayerInput();
+        DisableUIInputs();
     }
 }
