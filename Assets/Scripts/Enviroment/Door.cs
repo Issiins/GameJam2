@@ -1,16 +1,26 @@
+
 using UnityEngine;
 
 public class Door : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private static readonly int k_openDoor = Animator.StringToHash("OpenDoor");
+    private Animator m_doorAnimator;
+    private bool m_opened;
+    void Awake()
     {
-        
+        m_doorAnimator = GetComponent<Animator>();
     }
-
-    // Update is called once per frame
-    void Update()
+    public void OpenDoor()
     {
-        
+        if (m_opened) return;
+        m_opened = true;
+        m_doorAnimator.SetBool(k_openDoor, m_opened);
     }
+    public void CloseDoor()
+    {
+        if (!m_opened) return;
+        m_opened = false;
+        m_doorAnimator.SetBool(k_openDoor, m_opened);
+    }
+    
 }
