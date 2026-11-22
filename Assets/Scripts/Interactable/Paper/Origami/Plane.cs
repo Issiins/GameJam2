@@ -93,7 +93,7 @@ namespace Paper.Origami
                 m_rigidbody.useGravity = true;
                 return;
             }
-            Vector3 forward = Vector3.ProjectOnPlane(transform.forward /* Change here */, Vector3.up).normalized; // Removes Y vector value
+            Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized; // Removes Y vector value
             var forwardMotion = forward * m_glideSpeed;
             var downMotion = Vector3.down * (m_sinkSpeed * data.Mass);
             m_glideVelocity = forwardMotion + downMotion;
