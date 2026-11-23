@@ -16,4 +16,4 @@ MonoBehaviour:
   <Mass>k__BackingField: 0.1
   <IsBreakable>k__BackingField: 1
   <IsFloating>k__BackingField: 1
-  <Material>k__BackingField: {fileID: 0}
+  <Material>k__BackingField: {fileID: 2100000, guid: 086bd338363e955498ef7354a50f356c, type: 2}

@@ -14,7 +14,7 @@ namespace Paper.Crafting
         [SerializeField] private TMP_Text m_title;
         [SerializeField] private TMP_Text m_price;
         private PaperType m_currentlySelected;
-        private OrigamiInstance m_origamiInstance;
+        private OrigamiData m_origamiData;
         private Button m_panelButton; 
         private PaperCounter m_paperCounter; 
         private OrigamiContainer m_origamiContainer;
@@ -25,11 +25,13 @@ namespace Paper.Crafting
             m_colorSelector = colorSelector;
             m_paperCounter = paperCounter;
             m_origamiContainer = container;
-            m_origamiInstance = origami;
+            m_origamiData = origami.data;
             if(origami.data.Icon != null) m_foldingImage.sprite = origami.data.Icon;
             m_title.text = origami.data.Title;
             m_price.text = FormatPriceText(origami.data.Price);
             m_panelButton.onClick.AddListener(OnCraftingButtonPressed);
+            m_colorSelector.onPaperTypeChanged += UpdatePaperColor;
+            UpdatePaperColor(m_colorSelector.GetCurrentPaperType());
         }
         private static string FormatPriceText(int price)
         {
@@ -45,9 +47,20 @@ namespace Paper.Crafting
 
         private void OnCraftingButtonPressed()
         {
+            var item = new OrigamiInstance(m_origamiData); 
             var selectedPaperType = m_colorSelector.GetCurrentPaperType();
-            m_origamiInstance.SetPaperType(selectedPaperType);
-            m_origamiContainer.TryCraft(m_origamiInstance, m_paperCounter);
+            item.SetPaperType(selectedPaperType);
+            m_origamiContainer.TryCraft(item, m_paperCounter);
+        }
+        
+        private void OnDestroy()
+        {
+            if (m_colorSelector != null)
+                m_colorSelector.onPaperTypeChanged -= UpdatePaperColor;
+        }
+        private void UpdatePaperColor(PaperType type)
+        {
+            m_paperImage.color = PaperDataRegistry.GetInstance().GetPaperData(type).Material.color;
         }
     }
 }

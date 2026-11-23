@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c27871f025ee4f08b7a5dc74e7e0dabd, type: 3}
   m_Name: Plane
   m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.OrigamiData
-  <Icon>k__BackingField: {fileID: 0}
+  <Icon>k__BackingField: {fileID: -729755888024308174, guid: a7fc019f3dbd40b4dabf5e6bb1e33d7e, type: 3}
   <Title>k__BackingField: Plane
   <Price>k__BackingField: 1
   <CraftableObject>k__BackingField: {fileID: 6122323412419885768, guid: 7b8e7d4b7efa3714db7294b68d0d24cb, type: 3}

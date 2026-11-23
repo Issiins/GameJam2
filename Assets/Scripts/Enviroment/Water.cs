@@ -11,6 +11,7 @@ namespace Enviroment
             if (!other.TryGetComponent(out IOrigami origami)) return;
             var data = origami.paperData;
             if(!data.IsBreakable) return;
+            if(data.IsFloating) return;
             origami.DestroyObject();
         }
     }
