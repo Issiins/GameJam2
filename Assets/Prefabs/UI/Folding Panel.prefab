@@ -212,6 +212,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6639efd7dd254a6b9f3605696d706f38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paper.Crafting.FoldingContent
+  m_foldingSounds:
+  - {fileID: 8300000, guid: 28cc90ffb348ac44e995289f3adc4b77, type: 3}
+  - {fileID: 8300000, guid: 7c1f6deb1c1a5b34fa2100192b367a17, type: 3}
   m_foldingImage: {fileID: 1085515320934277780}
   m_paperImage: {fileID: 7495726887159307956}
   m_title: {fileID: 2186121873252324270}

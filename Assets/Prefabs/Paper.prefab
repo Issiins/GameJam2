@@ -65,7 +65,7 @@ GameObject:
   - component: {fileID: 1056705595788651316}
   - component: {fileID: 7338741498784598957}
   - component: {fileID: 1127255035389945401}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Paper
   m_TagString: Untagged
   m_Icon: {fileID: 0}

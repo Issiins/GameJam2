@@ -1,10 +1,12 @@
 using System.Collections.Generic;
+using GameManagement;
 using Paper;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class ButtonPress : MonoBehaviour
 {
+    [SerializeField] AudioClip[] m_pickUpSounds;
     [SerializeField] private float m_lowerDistance;
     [SerializeField] private float m_speed;
     [SerializeField] private float m_massToActivate;
@@ -66,10 +68,10 @@ public class ButtonPress : MonoBehaviour
 
         bool shouldBePressed = isPlayer || (mass > 0f && mass >= m_massToActivate);
         if (shouldBePressed == m_isTriggered) return;
-
         m_isTriggered = shouldBePressed;
         if (m_isTriggered) m_onEnter?.Invoke();
         else m_onExit?.Invoke();
+        SoundManager.instance.PlaySound(m_pickUpSounds, transform, 0.5f);
     }
 
     private void Update()

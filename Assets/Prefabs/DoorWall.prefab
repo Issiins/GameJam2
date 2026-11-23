@@ -68,6 +68,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3165f20f30dcbc4986d984c5f049917, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  m_openSounds:
+  - {fileID: 8300000, guid: 4feb0585661d6a742994071283d223b2, type: 3}
 --- !u!1 &1291056472329852271
 GameObject:
   m_ObjectHideFlags: 0

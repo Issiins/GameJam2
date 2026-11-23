@@ -105,6 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Paper.UIStateMachine
   m_input: {fileID: 261336464970764407}
   m_craftUI: {fileID: 0}
+  m_pauseUI: {fileID: 0}
 --- !u!114 &3827269976206579918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129,6 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04228a43e6ad40828bccc7c23a739ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.InventoryScroll
+  m_audioClips: []
 --- !u!1 &807124299170250091
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,6 +372,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57e569de6c2948f6a15bc715daff726b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paper.ObjectInteraction
+  m_pickUpSounds:
+  - {fileID: 8300000, guid: 015ae0b954305fb439958af887e258ad, type: 3}
   m_shootingDistance: 5
   m_interactableLayerMask:
     serializedVersion: 2
@@ -377,6 +381,11 @@ MonoBehaviour:
   m_playerLayerMask:
     serializedVersion: 2
     m_Bits: 0
+  m_placementLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  m_inventoryScroll: {fileID: 0}
   m_inputController: {fileID: 261336464970764407}
   m_paperCounter: {fileID: 2401025300235064978}
+  m_placementHighlightMaterial: {fileID: 0}
   m_highlightMaterial: {fileID: 0}

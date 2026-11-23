@@ -98,6 +98,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3738b783a9301c64593d180b8a0bb43f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  m_pickUpSounds:
+  - {fileID: 8300000, guid: baee737e086c5af4e826a84ccb2fc117, type: 3}
   m_lowerDistance: 0.2
   m_speed: 0.8
   m_massToActivate: 3

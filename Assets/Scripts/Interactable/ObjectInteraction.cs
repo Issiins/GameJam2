@@ -1,6 +1,7 @@
 ﻿using System;
 using DefaultNamespace;
 using Enviroment;
+using GameManagement;
 using UnityEngine;
 
 namespace Paper
@@ -8,6 +9,7 @@ namespace Paper
     public class ObjectInteraction : MonoBehaviour
     {
         Transform m_origin;
+        [SerializeField] AudioClip[] m_pickUpSounds;
         [SerializeField] float m_shootingDistance;
         [SerializeField] LayerMask m_interactableLayerMask;
         [SerializeField] LayerMask m_playerLayerMask;
@@ -42,6 +44,7 @@ namespace Paper
             SetHighlight(pickable.ObjectRenderer, m_highlightMaterial);
             
             if (!m_inputController.WasInteractPressed) return;
+            SoundManager.instance.PlaySound(m_pickUpSounds, transform, 0.7f);
             ClearHighlight();
             m_paperCounter.Add(pickable.PaperType, pickable.PaperAmount);
             pickable.PickUp();

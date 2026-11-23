@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text;
+using GameManagement;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -9,6 +10,7 @@ namespace Paper.Crafting
 {
     public class FoldingContent : MonoBehaviour
     {
+        [SerializeField] private AudioClip[] m_foldingSounds;
         [SerializeField] private Image m_foldingImage;
         [SerializeField] private Image m_paperImage;
         [SerializeField] private TMP_Text m_title;
@@ -50,7 +52,11 @@ namespace Paper.Crafting
             var item = new OrigamiInstance(m_origamiData); 
             var selectedPaperType = m_colorSelector.GetCurrentPaperType();
             item.SetPaperType(selectedPaperType);
-            m_origamiContainer.TryCraft(item, m_paperCounter);
+            var success = m_origamiContainer.TryCraft(item, m_paperCounter);
+            if (success)
+            {
+                SoundManager.instance.PlaySound(m_foldingSounds, m_paperCounter.transform, 0.7f);
+            }
         }
         
         private void OnDestroy()
