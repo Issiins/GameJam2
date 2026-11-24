@@ -15,6 +15,7 @@ namespace Math
         [SerializeField] private float m_timeOfAction;
         [SerializeField] private float m_percentage;
         
+        private float m_elapsed;
         private Action selectedAction;
         private Transform m_objectTransform;
         private Vector3 m_startingPosition;
@@ -31,11 +32,11 @@ namespace Math
         /// <param name="action">the function reference</param>
         private IEnumerator DoActionForSecondsRoutine(float time, Action action)
         {
-            float spendTime = 0f;
-            while (spendTime < time)
+            m_elapsed = 0f;
+            while (m_elapsed < time)
             {
                 action();
-                spendTime += Time.deltaTime;
+                m_elapsed += Time.deltaTime;
                 yield return null;
             }
             action();
@@ -82,6 +83,11 @@ namespace Math
         {
             selectedAction = LerpExample;
         }
+        [ContextMenu("Lerp Example (Ease-in)")]
+        public void LerpEaseIn()
+        {
+            selectedAction = LerpEaseInExample;
+        }
         #endregion
         #region METHOD EXAMPLES
         private void MoveTowardsExample()
@@ -95,6 +101,14 @@ namespace Math
         private void LerpExample()
         {
             m_objectTransform.position = Vector3.Lerp(m_objectTransform.position,m_targetPosition.position, m_percentage);
+        }
+        /// <summary>
+        /// Easy in
+        /// </summary>
+        private void LerpEaseInExample()
+        {
+            float elapsedTimeRatio = Mathf.Clamp01(m_elapsed / m_timeOfAction);
+            m_objectTransform.position = Vector3.Lerp(m_startingPosition,m_targetPosition.position, elapsedTimeRatio*elapsedTimeRatio);
         }
         #endregion
 
