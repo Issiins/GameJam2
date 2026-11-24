@@ -7,10 +7,14 @@ namespace Math
 {
     public class MathUtilities : MonoBehaviour
     {
-        [SerializeField] private Variables m_variables;
-        [SerializeField] private InputController m_inputController;
-        [SerializeField] private float m_timeOfAction;
+        [Header("General Settings")]
         [SerializeField] private Transform m_targetPosition;
+        [SerializeField] private InputController m_inputController;
+        [Header("Variables")]
+        [SerializeField] private Variables m_variables;
+        [SerializeField] private float m_timeOfAction;
+        [SerializeField] private float m_percentage;
+        
         private Action selectedAction;
         private Transform m_objectTransform;
         private Vector3 m_startingPosition;
@@ -34,6 +38,7 @@ namespace Math
                 spendTime += Time.deltaTime;
                 yield return null;
             }
+            action();
         }
 
         private void DoActionForSeconds(float time, Action action)
@@ -63,12 +68,19 @@ namespace Math
         [ContextMenu("Stop Action")]
         private void StopAction()
         {
-            OnDisable();
+            if (m_coroutine == null) return;
+            StopCoroutine(m_coroutine);
+            m_coroutine = null;
         }
         [ContextMenu("MoveTowards Example")]
         public void MoveTowards()
         {
             selectedAction = MoveTowardsExample;
+        }
+        [ContextMenu("Lerp Example (Ease-out)")]
+        public void Lerp()
+        {
+            selectedAction = LerpExample;
         }
         #endregion
         #region METHOD EXAMPLES
@@ -77,11 +89,18 @@ namespace Math
             m_objectTransform.position = Vector3.MoveTowards(m_objectTransform.position,m_targetPosition.position,
                 m_variables.speed*Time.deltaTime);
         }
+        /// <summary>
+        /// Easy out
+        /// </summary>
+        private void LerpExample()
+        {
+            m_objectTransform.position = Vector3.Lerp(m_objectTransform.position,m_targetPosition.position, m_percentage);
+        }
         #endregion
 
         private void OnDisable()
         {
-            StopCoroutine(m_coroutine);
+            StopAction();
         }
     }
 }
