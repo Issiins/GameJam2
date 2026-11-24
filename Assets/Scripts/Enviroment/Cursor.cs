@@ -12,14 +12,6 @@ public class Settings : MonoBehaviour
         m_inputController = GetComponent<InputController>();
     }
 
-    private void Update()
-    {
-        if (m_inputController.WasInteractPressed)
-        {
-            
-        }
-    }
-
     [ContextMenu("Stop game time")]
     private void StopTime()
     {
