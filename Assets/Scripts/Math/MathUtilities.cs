@@ -52,8 +52,12 @@ namespace Math
             // Keyboard – Space
             if (m_inputController.WasJumpPressed)
             {
-                if(selectedAction != null)
-                    DoActionForSeconds(m_timeOfAction,selectedAction);
+                if (selectedAction != null)
+                {
+                    StopAction();
+                    ReturnToStart();
+                    DoActionForSeconds(m_timeOfAction, selectedAction);
+                }
                 else
                     Debug.LogWarning("No Action Selected");
             }

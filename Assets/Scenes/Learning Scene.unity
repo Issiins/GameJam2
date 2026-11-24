@@ -824,6 +824,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe52c5d5687f4398862b76397469377c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Math.MathUtilities
+  m_targetPosition: {fileID: 915847144}
+  m_inputController: {fileID: 1211533509}
   m_variables:
     speed: 1
     deltaSpeed: 0
@@ -834,9 +836,8 @@ MonoBehaviour:
     maxDeceleration: 0
     rotationSpeed: 0
     maxRotationSpeed: 0
-  m_inputController: {fileID: 1211533509}
   m_timeOfAction: 7
-  m_targetPosition: {fileID: 915847144}
+  m_percentage: 0.1
 --- !u!4 &2001241584
 Transform:
   m_ObjectHideFlags: 0
