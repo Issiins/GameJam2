@@ -19,8 +19,8 @@ namespace Paper.States
             m_craftingPanel?.SetActive(true);
             Time.timeScale = 0f;
             m_inputController.DisablePlayerInput();
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            UnityEngine.Cursor.lockState = CursorLockMode.None;
+            UnityEngine.Cursor.visible = true;
         }
 
         public void Update()
@@ -32,8 +32,8 @@ namespace Paper.States
             m_craftingPanel?.SetActive(false);
             Time.timeScale = 1f;
             m_inputController.EnablePlayerInput();
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false ;
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            UnityEngine.Cursor.visible = false ;
         }
     }
 }

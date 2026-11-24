@@ -15,8 +15,8 @@ public class LevelFinisher : MonoBehaviour
 
     private void SetState()
     {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        UnityEngine.Cursor.lockState = CursorLockMode.None;
+        UnityEngine.Cursor.visible = true;
         Time.timeScale = 0;
         m_inputController.DisableAllInputs();
         m_levelFinishUI.SetActive(true);
