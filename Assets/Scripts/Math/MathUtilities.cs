@@ -116,6 +116,13 @@ namespace Math
         {
             selectedAction = RotateTowardsExample;
         }
+
+        [ContextMenu("Rotate Around Example")]
+        private void RotateAround()
+        {
+            selectedAction = RotateAroundExample;
+        }
+        
         #endregion
         #region METHOD EXAMPLES
         private void MoveTowardsExample()
@@ -154,6 +161,12 @@ namespace Math
         {
             m_objectTransform.rotation = Quaternion.RotateTowards(m_objectTransform.rotation, m_target.rotation, m_percentage);
         }
+        private void RotateAroundExample()
+        {
+            m_objectTransform.RotateAround(Vector3.zero, Vector3.up, 30*Time.deltaTime);
+            m_objectTransform.RotateAround(transform.position, Vector3.up, 360*Time.deltaTime);
+        }
+
 
         private void QuaternionRotationValueExample()
         {
