@@ -15,6 +15,7 @@ namespace Math
         [SerializeField] private float m_timeOfAction;
         [SerializeField] private float m_percentage;
         
+        private Vector3 m_velocity;        
         private float m_elapsed;
         private Action selectedAction;
         private Transform m_objectTransform;
@@ -92,6 +93,11 @@ namespace Math
         {
             selectedAction = LerpEaseInExample;
         }
+        [ContextMenu("Smooth Damp Example")]
+        public void SmoothDamp()
+        {
+            selectedAction = SmoothDampExample;
+        }
         #endregion
         #region METHOD EXAMPLES
         private void MoveTowardsExample()
@@ -113,6 +119,12 @@ namespace Math
         {
             float elapsedTimeRatio = Mathf.Clamp01(m_elapsed / m_timeOfAction);
             m_objectTransform.position = Vector3.Lerp(m_startingPosition,m_targetPosition.position, elapsedTimeRatio*elapsedTimeRatio);
+        }
+
+        private void SmoothDampExample()
+        {
+            m_objectTransform.position = Vector3.SmoothDamp(m_objectTransform.position,m_targetPosition.position, ref m_velocity, m_variables.deltaSpeed);
+            Debug.Log($"Time elapsed: {m_elapsed} | Current velocity: {m_velocity}");
         }
         #endregion
 
