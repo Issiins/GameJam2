@@ -98,6 +98,11 @@ namespace Math
         {
             selectedAction = SmoothDampExample;
         }
+        [ContextMenu("Slerp Example")]
+        public void Slerp()
+        {
+            selectedAction = SlerpExample;
+        }
         #endregion
         #region METHOD EXAMPLES
         private void MoveTowardsExample()
@@ -124,7 +129,12 @@ namespace Math
         private void SmoothDampExample()
         {
             m_objectTransform.position = Vector3.SmoothDamp(m_objectTransform.position,m_targetPosition.position, ref m_velocity, m_variables.deltaSpeed);
-            Debug.Log($"Time elapsed: {m_elapsed} | Current velocity: {m_velocity}");
+            Debug.Log($"Time elapsed: {m_elapsed} | Current velocity: {m_velocity.magnitude}");
+        }
+
+        private void SlerpExample()
+        {
+            m_objectTransform.position = Vector3.Slerp(m_objectTransform.position,m_targetPosition.position, m_percentage);
         }
         #endregion
 
