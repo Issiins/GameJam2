@@ -8,7 +8,7 @@ namespace Math
     public class MathUtilities : MonoBehaviour
     {
         [Header("General Settings")]
-        [SerializeField] private Transform m_targetPosition;
+        [SerializeField] private Transform m_target;
         [SerializeField] private InputController m_inputController;
         [Header("Variables")]
         [SerializeField] private Variables m_variables;
@@ -20,6 +20,7 @@ namespace Math
         private Action selectedAction;
         private Transform m_objectTransform;
         private Vector3 m_startingPosition;
+        private Quaternion m_startingRotation;
         private Coroutine m_coroutine;
         private void Awake()
         {
@@ -70,6 +71,7 @@ namespace Math
         private void ReturnToStart()
         {
             m_objectTransform.position = m_startingPosition;
+            m_objectTransform.rotation = m_startingRotation;
         }
         [ContextMenu("Stop Action")]
         private void StopAction()
@@ -103,11 +105,22 @@ namespace Math
         {
             selectedAction = SlerpExample;
         }
+        [ContextMenu("Transform angle value values")]
+        public void AngleValues()
+        {
+            QuaternionRotationValueExample();
+        }
+
+        [ContextMenu("Rotate Towards Example")]
+        private void RotateTowards()
+        {
+            selectedAction = RotateTowardsExample;
+        }
         #endregion
         #region METHOD EXAMPLES
         private void MoveTowardsExample()
         {
-            m_objectTransform.position = Vector3.MoveTowards(m_objectTransform.position,m_targetPosition.position,
+            m_objectTransform.position = Vector3.MoveTowards(m_objectTransform.position,m_target.position,
                 m_variables.speed*Time.deltaTime);
         }
         /// <summary>
@@ -115,7 +128,7 @@ namespace Math
         /// </summary>
         private void LerpExample()
         {
-            m_objectTransform.position = Vector3.Lerp(m_objectTransform.position,m_targetPosition.position, m_percentage);
+            m_objectTransform.position = Vector3.Lerp(m_objectTransform.position,m_target.position, m_percentage);
         }
         /// <summary>
         /// Easy in
@@ -123,18 +136,29 @@ namespace Math
         private void LerpEaseInExample()
         {
             float elapsedTimeRatio = Mathf.Clamp01(m_elapsed / m_timeOfAction);
-            m_objectTransform.position = Vector3.Lerp(m_startingPosition,m_targetPosition.position, elapsedTimeRatio*elapsedTimeRatio);
+            m_objectTransform.position = Vector3.Lerp(m_startingPosition,m_target.position, elapsedTimeRatio*elapsedTimeRatio);
         }
 
         private void SmoothDampExample()
         {
-            m_objectTransform.position = Vector3.SmoothDamp(m_objectTransform.position,m_targetPosition.position, ref m_velocity, m_variables.deltaSpeed);
+            m_objectTransform.position = Vector3.SmoothDamp(m_objectTransform.position,m_target.position, ref m_velocity, m_variables.deltaSpeed);
             Debug.Log($"Time elapsed: {m_elapsed} | Current velocity: {m_velocity.magnitude}");
         }
 
         private void SlerpExample()
         {
-            m_objectTransform.position = Vector3.Slerp(m_objectTransform.position,m_targetPosition.position, m_percentage);
+            m_objectTransform.position = Vector3.Slerp(m_objectTransform.position,m_target.position, m_percentage);
+        }
+
+        private void RotateTowardsExample()
+        {
+            m_objectTransform.rotation = Quaternion.RotateTowards(m_objectTransform.rotation, m_target.rotation, m_percentage);
+        }
+
+        private void QuaternionRotationValueExample()
+        {
+            Debug.Log("Quaternion values: " + transform.rotation);
+            Debug.Log("Euler angles values: " + transform.rotation.eulerAngles);
         }
         #endregion
 
