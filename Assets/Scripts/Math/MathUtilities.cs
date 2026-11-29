@@ -122,7 +122,11 @@ namespace Math
         {
             selectedAction = RotateAroundExample;
         }
-        
+        [ContextMenu("Look At Example")]
+        private void LookAt()
+        {
+            selectedAction = LookAtExample;
+        }
         #endregion
         #region METHOD EXAMPLES
         private void MoveTowardsExample()
@@ -167,7 +171,10 @@ namespace Math
             m_objectTransform.RotateAround(transform.position, Vector3.up, 360*Time.deltaTime);
         }
 
-
+        private void LookAtExample()
+        {
+            m_objectTransform.LookAt(m_target, transform.up);
+        }
         private void QuaternionRotationValueExample()
         {
             Debug.Log("Quaternion values: " + transform.rotation);
