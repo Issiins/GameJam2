@@ -129,12 +129,18 @@ namespace Math
         }
         #endregion
         #region METHOD EXAMPLES
+        /// <summary>
+        /// Moves from point a to point b by selected delta value, until distance to point b is lower than delta time.
+        /// In this case is speed * frame time
+        /// </summary>
         private void MoveTowardsExample()
         {
             m_objectTransform.position = Vector3.MoveTowards(m_objectTransform.position,m_target.position,
                 m_variables.speed*Time.deltaTime);
         }
         /// <summary>
+        /// Similar to MoveTowards this also moves by delta value.
+        /// Difference is that delta value is percentage distance (from point a to point b) in range [0; 1] 
         /// Easy out
         /// </summary>
         private void LerpExample()
@@ -146,35 +152,49 @@ namespace Math
         /// </summary>
         private void LerpEaseInExample()
         {
-            float elapsedTimeRatio = Mathf.Clamp01(m_elapsed / m_timeOfAction);
+            float elapsedTimeRatio = Mathf.Clamp01(m_elapsed / m_timeOfAction); // returns value between 0 and 1
             m_objectTransform.position = Vector3.Lerp(m_startingPosition,m_target.position, elapsedTimeRatio*elapsedTimeRatio);
         }
-
+        /// <summary>
+        /// Changes velocity of the object while moving towards b point
+        /// </summary>
         private void SmoothDampExample()
         {
             m_objectTransform.position = Vector3.SmoothDamp(m_objectTransform.position,m_target.position, ref m_velocity, m_variables.deltaSpeed);
             Debug.Log($"Time elapsed: {m_elapsed} | Current velocity: {m_velocity.magnitude}");
         }
-
+        /// <summary>
+        /// Similar to Lerp, however this case move object in spherical vector
+        /// </summary>
         private void SlerpExample()
         {
             m_objectTransform.position = Vector3.Slerp(m_objectTransform.position,m_target.position, m_percentage);
         }
-
+        /// <summary>
+        /// Similar lerp, but instead of moving, it rotates.
+        /// </summary>
         private void RotateTowardsExample()
         {
             m_objectTransform.rotation = Quaternion.RotateTowards(m_objectTransform.rotation, m_target.rotation, m_percentage);
         }
+        /// <summary>
+        /// Rotates around selected point
+        /// </summary>
         private void RotateAroundExample()
         {
-            m_objectTransform.RotateAround(Vector3.zero, Vector3.up, 30*Time.deltaTime);
-            m_objectTransform.RotateAround(transform.position, Vector3.up, 360*Time.deltaTime);
+            m_objectTransform.RotateAround(Vector3.zero, Vector3.up, 30*Time.deltaTime); // Rotates around world point (0, 0)
+            m_objectTransform.RotateAround(transform.position, Vector3.up, 360*Time.deltaTime); // Rotates around own y axis
         }
-
+        /// <summary>
+        /// Looks towards the target based on normal vector
+        /// </summary>
         private void LookAtExample()
         {
             m_objectTransform.LookAt(m_target, transform.up);
         }
+        /// <summary>
+        /// Example of Quaternion values and euler angles
+        /// </summary>
         private void QuaternionRotationValueExample()
         {
             Debug.Log("Quaternion values: " + transform.rotation);
